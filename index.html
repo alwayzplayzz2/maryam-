@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maryam Hosting - Premium VPS, Web & Minecraft Hosting</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Inter', sans-serif; background: #0a0a0f; color: #e0e0e0; line-height: 1.6; overflow-x: hidden; }
+    .bg-grid { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-image: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px); background-size: 60px 60px; z-index: -2; }
+    .bg-glow { position: fixed; top: -200px; left: -200px; width: 600px; height: 600px; background: radial-gradient(circle, rgba(16,185,129,0.15), transparent 70%); z-index: -1; pointer-events: none; }
+    .bg-glow-2 { position: fixed; bottom: -300px; right: -200px; width: 700px; height: 700px; background: radial-gradient(circle, rgba(59,130,246,0.1), transparent 70%); z-index: -1; pointer-events: none; }
+    nav { position: fixed; top: 0; width: 100%; padding: 1rem 2rem; background: rgba(10,10,15,0.8); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255,255,255,0.06); z-index: 100; display: flex; justify-content: space-between; align-items: center; }
+    nav .logo { font-size: 1.35rem; font-weight: 800; color: #fff; letter-spacing: 0.5px; }
+    nav .logo span { color: #10b981; }
+    nav .nav-links { display: flex; gap: 2rem; list-style: none; }
+    nav .nav-links a { color: #a0a0a8; text-decoration: none; font-size: 0.9rem; font-weight: 500; transition: color 0.2s; }
+    nav .nav-links a:hover { color: #fff; }
+    .nav-cta { background: #10b981; color: #fff; padding: 0.5rem 1.25rem; border-radius: 8px; font-weight: 600; font-size: 0.85rem; text-decoration: none; transition: background 0.2s; }
+    .nav-cta:hover { background: #059669; }
+    .hero { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 2rem; position: relative; }
+    .hero-badge { display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(16,185,129,0.1); border: 1px solid rgba(16,185,129,0.2); padding: 0.4rem 1rem; border-radius: 100px; font-size: 0.8rem; color: #6ee7b7; margin-bottom: 1.5rem; }
+    .hero h1 { font-size: 4rem; font-weight: 900; color: #fff; letter-spacing: -1px; line-height: 1.1; margin-bottom: 1.5rem; }
+    .hero h1 span { background: linear-gradient(135deg, #10b981, #3b82f6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .hero p { font-size: 1.15rem; color: #888; max-width: 600px; margin-bottom: 2rem; }
+    .hero-buttons { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+    .btn-primary { background: #10b981; color: #fff; padding: 0.9rem 2rem; border-radius: 10px; font-weight: 600; font-size: 1rem; text-decoration: none; transition: background 0.2s, transform 0.2s; }
+    .btn-primary:hover { background: #059669; transform: translateY(-2px); }
+    .btn-secondary { background: rgba(255,255,255,0.05); color: #fff; padding: 0.9rem 2rem; border-radius: 10px; font-weight: 600; font-size: 1rem; text-decoration: none; border: 1px solid rgba(255,255,255,0.1); transition: background 0.2s, transform 0.2s; }
+    .btn-secondary:hover { background: rgba(255,255,255,0.1); transform: translateY(-2px); }
+    .scroll-indicator { position: absolute; bottom: 2rem; display: flex; flex-direction: column; align-items: center; gap: 0.5rem; color: #555; font-size: 0.75rem; animation: bounce 2s infinite; }
+    .scroll-indicator .arrow { width: 20px; height: 20px; border-right: 2px solid #555; border-bottom: 2px solid #555; transform: rotate(45deg); }
+    @keyframes bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(8px); } }
+    section { padding: 6rem 2rem; max-width: 1200px; margin: 0 auto; }
+    .section-label { text-transform: uppercase; font-size: 0.75rem; font-weight: 700; letter-spacing: 2px; color: #10b981; margin-bottom: 0.75rem; }
+    .section-title { font-size: 2.5rem; font-weight: 800; color: #fff; margin-bottom: 1rem; }
+    .section-sub { color: #888; max-width: 600px; margin-bottom: 3rem; font-size: 1.05rem; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+    .about-grid p { color: #999; font-size: 1.05rem; }
+    .about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+    .stat-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06); padding: 1.5rem; border-radius: 12px; text-align: center; }
+    .stat-card .number { font-size: 2rem; font-weight: 800; color: #10b981; }
+    .stat-card .label { font-size: 0.85rem; color: #777; margin-top: 0.25rem; }
+    .features-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1rem; }
+    .feature-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06); padding: 1.5rem; border-radius: 12px; transition: border-color 0.2s, transform 0.2s; }
+    .feature-card:hover { border-color: rgba(16,185,129,0.3); transform: translateY(-2px); }
+    .feature-card .icon { font-size: 1.5rem; margin-bottom: 0.75rem; }
+    .feature-card h3 { font-size: 1rem; font-weight: 600; color: #fff; margin-bottom: 0.4rem; }
+    .feature-card p { font-size: 0.85rem; color: #777; }
+    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .service-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06); padding: 2rem; border-radius: 16px; text-align: center; transition: border-color 0.2s, transform 0.2s; }
+    .service-card:hover { border-color: rgba(16,185,129,0.4); transform: translateY(-4px); }
+    .service-card .s-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+    .service-card h3 { font-size: 1.2rem; font-weight: 700; color: #fff; margin-bottom: 1rem; }
+    .service-card ul { list-style: none; text-align: left; margin: 0 auto 1.5rem; display: inline-block; }
+    .service-card ul li { padding: 0.4rem 0; font-size: 0.9rem; color: #aaa; }
+    .service-card ul li::before { content: '✓ '; color: #10b981; font-weight: 700; }
+    .sub-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; }
+    .sub-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06); padding: 1.25rem; border-radius: 12px; text-align: center; transition: border-color 0.2s; }
+    .sub-card:hover { border-color: rgba(16,185,129,0.3); }
+    .sub-card h4 { font-size: 1rem; font-weight: 600; color: #fff; margin-bottom: 0.25rem; }
+    .sub-card p { font-size: 0.85rem; color: #777; }
+    .payment-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+    .payment-group { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06); padding: 1.5rem; border-radius: 12px; }
+    .payment-group h4 { font-size: 1rem; font-weight: 700; color: #fff; margin-bottom: 1rem; text-align: center; }
+    .payment-group .tag { display: inline-block; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); padding: 0.4rem 1rem; border-radius: 100px; font-size: 0.85rem; color: #ccc; margin: 0.25rem; }
+    .verify-box { background: rgba(255,255,255,0.03); border: 1px solid rgba(16,185,129,0.15); padding: 2.5rem; border-radius: 16px; max-width: 800px; margin: 0 auto; }
+    .verify-box h3 { font-size: 1.25rem; font-weight: 700; color: #fff; margin-bottom: 0.75rem; }
+    .verify-box p { color: #888; font-size: 0.95rem; margin-bottom: 1rem; }
+    .verify-box .steps { list-style: none; counter-reset: step; margin: 1.5rem 0; }
+    .verify-box .steps li { counter-increment: step; padding: 0.6rem 0 0.6rem 2.5rem; font-size: 0.95rem; color: #bbb; position: relative; border-bottom: 1px solid rgba(255,255,255,0.04); }
+    .verify-box .steps li::before { content: counter(step); position: absolute; left: 0; top: 0.6rem; width: 28px; height: 28px; background: rgba(16,185,129,0.15); border: 1px solid rgba(16,185,129,0.3); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: 700; color: #10b981; }
+    .verify-box .discord-link { display: inline-flex; align-items: center; gap: 0.5rem; background: #5865F2; color: #fff; padding: 0.7rem 1.5rem; border-radius: 8px; font-weight: 600; font-size: 0.9rem; text-decoration: none; transition: background 0.2s; margin-top: 0.5rem; }
+    .verify-box .discord-link:hover { background: #4752c4; }
+    .verify-meta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 2rem; }
+    .verify-meta .vm-item { text-align: center; }
+    .verify-meta .vm-item h4 { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; color: #666; margin-bottom: 0.25rem; }
+    .verify-meta .vm-item p { font-size: 0.95rem; color: #ccc; }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+    .contact-item { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem; }
+    .contact-item .ci-icon { width: 40px; height: 40px; background: rgba(16,185,129,0.1); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; }
+    .contact-item .ci-text { font-size: 0.9rem; color: #ccc; }
+    .contact-item .ci-text a { color: #6ee7b7; text-decoration: none; }
+    .contact-item .ci-text a:hover { text-decoration: underline; }
+    .social-links { display: flex; gap: 0.75rem; margin-top: 1.5rem; }
+    .social-link { width: 44px; height: 44px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; text-decoration: none; color: #ccc; transition: border-color 0.2s, background 0.2s; }
+    .social-link:hover { border-color: #10b981; background: rgba(16,185,129,0.1); }
+    .contact-cta-box { background: rgba(16,185,129,0.05); border: 1px solid rgba(16,185,129,0.15); padding: 2rem; border-radius: 16px; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .contact-cta-box h3 { font-size: 1.25rem; font-weight: 700; color: #fff; margin-bottom: 0.75rem; }
+    .contact-cta-box p { color: #888; font-size: 0.9rem; margin-bottom: 1.5rem; max-width: 320px; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .col-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06); padding: 2rem; border-radius: 16px; transition: border-color 0.2s; }
+    .col-card:hover { border-color: rgba(16,185,129,0.3); }
+    .col-card h3 { font-size: 1.3rem; font-weight: 700; color: #fff; margin-bottom: 1rem; }
+    .col-card ul { list-style: none; }
+    .col-card ul li { padding: 0.5rem 0; font-size: 0.95rem; color: #aaa; border-bottom: 1px solid rgba(255,255,255,0.04); }
+    .col-card ul li::before { content: '✓ '; color: #10b981; font-weight: 700; }
+    .mission-box { text-align: center; max-width: 700px; margin: 0 auto; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06); padding: 3rem; border-radius: 20px; }
+    .mission-box h2 { font-size: 2rem; font-weight: 800; color: #fff; margin-bottom: 1rem; }
+    .mission-box h2 span { background: linear-gradient(135deg, #10b981, #3b82f6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .mission-box p { color: #888; font-size: 1.05rem; }
+    .tagline-section { text-align: center; padding: 4rem 2rem; }
+    .tagline-section h2 { font-size: 2.5rem; font-weight: 900; color: #fff; margin-bottom: 0.75rem; }
+    .tagline-section h2 span { background: linear-gradient(135deg, #10b981, #3b82f6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .tagline-section p { color: #666; font-size: 1rem; }
+    footer { text-align: center; padding: 2rem; border-top: 1px solid rgba(255,255,255,0.06); color: #555; font-size: 0.85rem; }
+    footer a { color: #777; text-decoration: none; }
+    footer a:hover { color: #fff; }
+    @media (max-width: 1024px) { .services-grid, .payment-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 900px) { .hero h1 { font-size: 2.8rem; } .about-grid, .contact-grid, .two-col { grid-template-columns: 1fr; gap: 2rem; } .section-title { font-size: 2rem; } nav .nav-links { display: none; } }
+    @media (max-width: 700px) { .services-grid, .payment-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 600px) { .hero h1 { font-size: 2rem; } section { padding: 4rem 1.25rem; } .features-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<div class="bg-grid"></div>
+<div class="bg-glow"></div>
+<div class="bg-glow-2"></div>
+<nav>
+  <div class="logo">MARYAM<span>HOSTING</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#features">Features</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#billing">Billing</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="playzz.html">Community</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Get Started</a>
+</nav>
+<section class="hero">
+  <div class="hero-badge">⚡ Premium VPS, Web Hosting & Minecraft Hosting</div>
+  <h1>Powering Your<br><span>Digital Future.</span></h1>
+  <p>Professional hosting services for gamers, developers, businesses, and content creators with enterprise-grade infrastructure.</p>
+  <div class="hero-buttons">
+    <a href="#services" class="btn-primary">View Services</a>
+    <a href="#contact" class="btn-secondary">Contact Us</a>
+  </div>
+  <div class="scroll-indicator">
+    <span>Scroll</span>
+    <div class="arrow"></div>
+  </div>
+</section>
+<section id="about">
+  <div class="section-label">About Us</div>
+  <div class="about-grid">
+    <div>
+      <h2 class="section-title">Reliable Hosting for Everyone</h2>
+      <p>Maryam Hosting provides professional hosting services for gamers, developers, businesses, and content creators. We offer high-performance VPS servers, Minecraft hosting, web hosting, and dedicated solutions backed by enterprise-grade infrastructure.</p>
+    </div>
+    <div class="about-stats">
+      <div class="stat-card"><div class="number">24/7</div><div class="label">Uptime Monitoring</div></div>
+      <div class="stat-card"><div class="number">10 Gbps</div><div class="label">Network Uplink</div></div>
+      <div class="stat-card"><div class="number">24/7</div><div class="label">Support Available</div></div>
+      <div class="stat-card"><div class="number">Instant</div><div class="label">Server Setup</div></div>
+    </div>
+  </div>
+</section>
+<section id="features">
+  <div class="section-label">Features</div>
+  <h2 class="section-title">Everything You Need</h2>
+  <p class="section-sub">Enterprise-grade features with performance, security, and ease of use at the core.</p>
+  <div class="features-grid">
+    <div class="feature-card"><div class="icon">🕐</div><h3>24/7 Uptime Monitoring</h3><p>Your services stay online with our enterprise-grade monitoring and infrastructure.</p></div>
+    <div class="feature-card"><div class="icon">⚡</div><h3>AMD Ryzen Servers</h3><p>High-performance AMD Ryzen processors for exceptional speed and reliability.</p></div>
+    <div class="feature-card"><div class="icon">💾</div><h3>NVMe SSD Storage</h3><p>Lightning-fast NVMe SSD storage for rapid load times and smooth performance.</p></div>
+    <div class="feature-card"><div class="icon">🛡️</div><h3>DDoS Protection</h3><p>Enterprise-grade mitigation keeps your servers safe from attacks at all times.</p></div>
+    <div class="feature-card"><div class="icon">🚀</div><h3>Instant Server Deployment</h3><p>Your server is provisioned and ready to go in minutes, not hours.</p></div>
+    <div class="feature-card"><div class="icon">🎮</div><h3>Pterodactyl Panel</h3><p>Intuitive control panel for easy Minecraft server management and monitoring.</p></div>
+    <div class="feature-card"><div class="icon">📦</div><h3>cPanel Hosting</h3><p>Industry-standard control panel for web hosting management.</p></div>
+    <div class="feature-card"><div class="icon">📁</div><h3>Full FTP Access</h3><p>Complete file access to customize and manage your server however you want.</p></div>
+    <div class="feature-card"><div class="icon">📀</div><h3>Daily Backups</h3><p>Automatic daily backups ensure your data is always safe and recoverable.</p></div>
+    <div class="feature-card"><div class="icon">🔒</div><h3>Enterprise Security</h3><p>Advanced security measures to protect your data and infrastructure.</p></div>
+    <div class="feature-card"><div class="icon">🎧</div><h3>Professional Support</h3><p>Expert technical support team available to help you whenever needed.</p></div>
+  </div>
+</section>
+<section>
+  <div class="section-label">Client Area</div>
+  <h2 class="section-title">Complete Client Management</h2>
+  <p class="section-sub">Our platform includes a full client management system for your convenience.</p>
+  <div class="two-col">
+    <div class="col-card"><h3>Account Management</h3><ul><li>User Registration</li><li>Secure Login &amp; Logout</li><li>Customer Dashboard</li><li>Profile Management</li><li>Password Reset</li></ul></div>
+    <div class="col-card"><h3>Service & Billing</h3><ul><li>Service Management</li><li>Invoice Management</li><li>Order History</li><li>Billing Management</li><li>Ticket Support System</li></ul></div>
+  </div>
+</section>
+<section id="services">
+  <div class="section-label">Hosting Services</div>
+  <h2 class="section-title">Solutions for Every Need</h2>
+  <p class="section-sub">From Minecraft servers to VPS and web hosting — we've got you covered.</p>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="s-icon">⛏️</div>
+      <h3>Minecraft Hosting</h3>
+      <ul>
+        <li>4 GB RAM Plan</li>
+        <li>8 GB RAM Plan</li>
+        <li>16 GB RAM Plan</li>
+        <li>32 GB RAM Plan</li>
+        <li>64 GB RAM Plan</li>
+      </ul>
+    </div>
+    <div class="service-card">
+      <div class="s-icon">🖥️</div>
+      <h3>VPS Hosting</h3>
+      <ul>
+        <li>Linux VPS</li>
+        <li>Windows VPS</li>
+        <li>Dedicated Resources</li>
+        <li>Full Root Access</li>
+      </ul>
+    </div>
+    <div class="service-card">
+      <div class="s-icon">🌐</div>
+      <h3>Web Hosting</h3>
+      <ul>
+        <li>Shared Hosting</li>
+        <li>Business Hosting</li>
+        <li>Premium Hosting</li>
+        <li>WordPress Hosting</li>
+      </ul>
+    </div>
+  </div>
+</section>
+<section id="billing">
+  <div class="section-label">Billing System</div>
+  <h2 class="section-title">Simple & Transparent Billing</h2>
+  <p class="section-sub">Manage your payments, invoices, and renewals all in one place.</p>
+  <div class="two-col">
+    <div class="col-card"><h3>Customer Features</h3><ul><li>View Invoices</li><li>Pay Online</li><li>Download Receipts</li><li>Track Orders</li><li>Manage Renewals</li><li>Upgrade Services</li></ul></div>
+    <div class="col-card"><h3>Business Services</h3><ul><li>Sponsorship Opportunities</li><li>Business Partnerships</li><li>Corporate Hosting Solutions</li><li>Reseller Hosting</li><li>Custom Server Solutions</li></ul></div>
+  </div>
+</section>
+<section>
+  <div class="section-label">Payment Methods</div>
+  <h2 class="section-title">We Accept</h2>
+  <p class="section-sub">Multiple payment options for your convenience across Pakistan, India, and internationally.</p>
+  <div class="payment-grid">
+    <div class="payment-group">
+      <h4>🇵🇰 Pakistan</h4>
+      <div><span class="tag">JazzCash</span><span class="tag">Easypaisa</span><span class="tag">Bank Transfer</span><span class="tag">HBL</span><span class="tag">Meezan Bank</span><span class="tag">UBL</span><span class="tag">Allied Bank</span></div>
+    </div>
+    <div class="payment-group">
+      <h4>🇮🇳 India (INR)</h4>
+      <div><span class="tag">UPI</span><span class="tag">PhonePe</span><span class="tag">Google Pay</span><span class="tag">Paytm</span><span class="tag">Bank Transfer</span><span class="tag">RuPay Cards</span></div>
+    </div>
+    <div class="payment-group">
+      <h4>🌍 International</h4>
+      <div><span class="tag">PayPal</span><span class="tag">Visa</span><span class="tag">Mastercard</span><span class="tag">American Express</span><span class="tag">Cryptocurrency</span></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="section-label">Billing & Payment Verification</div>
+  <h2 class="section-title">Verify Your Payment</h2>
+  <p class="section-sub">After completing a payment, join our Discord server and create a billing ticket to verify your payment.</p>
+  <div class="verify-box">
+    <h3>Billing Verification Process</h3>
+    <ol class="steps">
+      <li>Complete your payment.</li>
+      <li>Join our Discord server: <a href="https://discord.gg/sBkvBzhS" class="discord-link" style="display:inline-flex;margin-left:0.5rem;padding:0.3rem 1rem;font-size:0.8rem;vertical-align:middle;">🎧 Join Discord</a></li>
+      <li>Open a Billing Support Ticket.</li>
+      <li>Submit your Transaction ID, Payment Screenshot, Registered Email Address, and Service Ordered.</li>
+      <li>Our billing team will verify the payment.</li>
+      <li>Your service will be activated after verification.</li>
+    </ol>
+    <div class="verify-meta">
+      <div class="vm-item"><h4>Discord</h4><p>Official Maryam Hosting</p></div>
+      <div class="vm-item"><h4>Billing</h4><p>Discord Tickets</p></div>
+      <div class="vm-item"><h4>Support</h4><p>24/7 Assistance</p></div>
+    </div>
+    <p style="text-align:center;margin-top:1.5rem;font-size:0.85rem;color:#666;">All manual payments must be verified through our Discord billing system before service activation.</p>
+    <div style="text-align:center;margin-top:1rem;">
+      <a href="https://discord.gg/sBkvBzhS" class="discord-link">🎧 Join Our Discord Server</a>
+    </div>
+  </div>
+</section>
+<section id="contact">
+  <div class="section-label">Contact</div>
+  <h2 class="section-title">Get in Touch</h2>
+  <p class="section-sub">Have questions or ready to get started? Reach out to us anytime.</p>
+  <div class="contact-grid">
+    <div>
+      <div class="contact-item"><div class="ci-icon">📧</div><div class="ci-text"><a href="mailto:alwayzplayzz7@gmail.com">alwayzplayzz7@gmail.com</a></div></div>
+      <div class="contact-item"><div class="ci-icon">🎮</div><div class="ci-text">Official Maryam Hosting Community</div></div>
+      <div class="contact-item"><div class="ci-icon">▶️</div><div class="ci-text"><a href="#">AlwayzPlayzZ</a></div></div>
+      <div class="social-links">
+        <a href="#" class="social-link" title="Discord">🎧</a>
+        <a href="#" class="social-link" title="YouTube">▶️</a>
+        <a href="#" class="social-link" title="Email">✉️</a>
+      </div>
+    </div>
+    <div class="contact-cta-box">
+      <h3>Ready to Get Started?</h3>
+      <p>Get your server online in minutes with instant setup and professional support.</p>
+      <a href="#services" class="btn-primary">View Services</a>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="mission-box">
+    <h2>Our <span>Mission</span></h2>
+    <p>To provide reliable, affordable, and high-performance hosting services while delivering excellent customer support and innovative solutions for businesses and gamers worldwide.</p>
+  </div>
+</section>
+<section class="tagline-section">
+  <h2>Powering Your <span>Digital Future.</span></h2>
+  <p>⚡ Fast • Reliable • Secure • Always Online ⚡</p>
+</section>
+<footer>
+  <p>&copy; 2026 <a href="playzz.html">Maryam Hosting</a>. All Rights Reserved.</p>
+</footer>
+</body>
+</html>
